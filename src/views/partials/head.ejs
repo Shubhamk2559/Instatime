@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %><% if (title !== site.name) { %> | <%= site.name %><% } %></title>
+<% if (typeof description !== 'undefined' && description) { %><meta name="description" content="<%= description %>"><% } %>
+<link rel="canonical" href="<%= canonical %>">
+<% if (noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+<meta property="og:site_name" content="<%= site.name %>">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:type" content="<%= typeof article !== 'undefined' && article ? 'article' : 'website' %>">
+<meta property="og:url" content="<%= canonical %>">
+<% if (typeof description !== 'undefined' && description) { %><meta property="og:description" content="<%= description %>"><% } %>
+<% if (typeof image !== 'undefined' && image) { %><meta property="og:image" content="<%= image.startsWith('http') ? image : site.url + image %>"><meta name="twitter:card" content="summary_large_image"><% } %>
+<link rel="stylesheet" href="/css/main.css">
+<% if (ads && site.adClient) { %><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= site.adClient %>" crossorigin="anonymous"></script><% } %>
+</head>
+<body>

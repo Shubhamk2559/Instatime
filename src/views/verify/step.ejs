@@ -1,0 +1,13 @@
+<%- include('../partials/head', { title: 'Verification', description: '', ads: false }) %>
+<main class="wrap narrow vf">
+  <p class="vsteps">Step <%= step %> of <%= total %></p>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="<%= total %>" aria-valuenow="<%= step - 1 %>"><i style="width:<%= Math.round((step - 1) / total * 100) %>%"></i></div>
+  <h1><%= post ? post.title : 'Almost there' %></h1>
+  <div class="body"><% if (post) { %><%- post.content %><% } else { %><p>Read this page, then continue to the next step.</p><% } %></div>
+  <form method="post" action="/verify/<%= token %>/next" id="nf">
+    <button type="submit" id="nb" disabled data-wait="<%= wait %>"><%= step === total ? 'Finish verification' : 'Continue to next step' %></button>
+    <p class="hint" id="nh">You can continue in <b id="ns"><%= wait %></b> seconds.</p>
+  </form>
+</main>
+<script src="/js/verify.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+<% if (pages > 1) { var qsx = (typeof qs !== 'undefined') ? qs : ''; var sep = basePath.indexOf('?') > -1 ? '&' : '?'; %>
+<nav class="pager" aria-label="Pages">
+  <% if (page > 1) { %><a rel="prev" href="<%= basePath %><%= sep %>page=<%= page - 1 %><%= qsx %>">Newer</a><% } %>
+  <span>Page <%= page %> of <%= pages %></span>
+  <% if (page < pages) { %><a rel="next" href="<%= basePath %><%= sep %>page=<%= page + 1 %><%= qsx %>">Older</a><% } %>
+</nav>
+<% } %>

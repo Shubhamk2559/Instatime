@@ -1,0 +1,7 @@
+<%- include('../partials/head', { title: 'Verified', description: '', ads: false }) %>
+<main class="wrap narrow vf">
+  <h1>You are verified</h1>
+  <p class="lede">Go back to Telegram and tap <b>I've completed it, check</b> to get your files.</p>
+  <% if (botUser) { %><p><a class="btn" href="https://t.me/<%= botUser %>">Open Telegram</a></p><% } %>
+</main>
+</body></html>

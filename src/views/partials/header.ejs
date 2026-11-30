@@ -1,0 +1,15 @@
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><%= site.name %></a>
+    <form class="find" action="/search" method="get" role="search">
+      <input type="search" name="q" placeholder="Search articles" aria-label="Search articles" value="<%= typeof q !== 'undefined' ? q : '' %>" maxlength="80">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <% if (typeof cats !== 'undefined' && cats.length) { %>
+  <nav class="wrap cats" aria-label="Categories">
+    <% cats.forEach(function(c){ %><a href="/category/<%= c.slug %>"><%= c.name %></a><% }) %>
+  </nav>
+  <% } %>
+</header>
+<%- include('ad-slot', { slot: 'header' }) %>

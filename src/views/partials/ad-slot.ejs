@@ -1,0 +1,4 @@
+<% /* Manual ad unit. Renders only when AdSense is configured AND a slot id exists in settings (slot_<name>). Auto ads need no slot. */ %>
+<% if (ads && site.adClient && site.slots && site.slots[slot]) { %>
+<div class="wrap ad ad-<%= slot %>"><ins class="adsbygoogle" style="display:block" data-ad-client="<%= site.adClient %>" data-ad-slot="<%= site.slots[slot] %>" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+<% } %>

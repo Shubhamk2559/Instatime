@@ -1,0 +1,19 @@
+<%- include('ad-slot', { slot: 'footer' }) %>
+<footer class="foot">
+  <div class="wrap">
+    <p class="fname"><%= site.name %><% if (site.tagline) { %> <span><%= site.tagline %></span><% } %></p>
+    <nav aria-label="Site">
+      <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a>
+    </nav>
+    <p class="copy">&copy; <%= new Date().getFullYear() %> <%= site.name %></p>
+  </div>
+</footer>
+<% if (!noindex) { %>
+<div id="consent" class="consent" role="dialog" aria-label="Cookie notice" hidden>
+  <p>We use cookies to run the site and to show ads. See our <a href="/privacy-policy">privacy policy</a>.</p>
+  <div><button type="button" data-c="yes">Accept</button><button type="button" data-c="no" class="ghost">Decline</button></div>
+</div>
+<script src="/js/consent.js"></script>
+<% } %>
+</body>
+</html>

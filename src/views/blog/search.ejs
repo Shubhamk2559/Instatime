@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="wrap">
+  <h1 class="ph"><%= q ? 'Results for "' + q + '"' : 'Search' %></h1>
+  <% if (q && !posts.length) { %><p class="empty">No articles match. Try a shorter or different word.</p><% } %>
+  <div class="grid"><% posts.forEach(function(p){ %><%- include('_card', { p: p }) %><% }) %></div>
+  <%- include('../partials/pagination') %>
+</main>
+<%- include('../partials/footer') %>

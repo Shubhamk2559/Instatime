@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Article', headline: post.title,
+  description: post.meta_description || post.excerpt,
+  image: post.cover_image ? (post.cover_image.startsWith('http') ? post.cover_image : site.url + post.cover_image) : undefined,
+  datePublished: post.created_at.replace(' ', 'T') + 'Z', dateModified: post.updated_at.replace(' ', 'T') + 'Z',
+  mainEntityOfPage: canonical,
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name }
+}).replace(/</g, '\\u003c') %></script>
+<main class="wrap post">
+  <article>
+    <header>
+      <% if (post.category_name) { %><a class="tag" href="/category/<%= post.category_slug %>"><%= post.category_name %></a><% } %>
+      <h1><%= post.title %></h1>
+      <time datetime="<%= post.created_at.slice(0,10) %>"><%= post.created_at.slice(0,10) %></time>
+    </header>
+    <% if (post.cover_image) { %><img class="cover" src="<%= post.cover_image %>" alt="" width="960" height="540"><% } %>
+    <%- include('../partials/ad-slot', { slot: 'in-article' }) %>
+    <div class="body"><%- post.content %></div>
+    <% if (post.tags) { %><p class="tags"><% post.tags.split(',').forEach(function(t){ t = t.trim(); if (t) { %><a href="/search?q=<%= encodeURIComponent(t) %>">#<%= t %></a> <% } }) %></p><% } %>
+  </article>
+  <% if (related.length) { %>
+  <section class="more"><h2>Keep reading</h2>
+    <div class="grid"><% related.forEach(function(p){ %><%- include('_card', { p: p }) %><% }) %></div>
+  </section>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

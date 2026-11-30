@@ -1,0 +1,10 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="wrap">
+  <% if (!posts.length) { %><p class="empty">No articles yet. Check back soon.</p><% } %>
+  <div class="grid">
+    <% posts.forEach(function(p, i){ %><%- include('_card', { p: p }) %><% if (i === 3) { %><%- include('../partials/ad-slot', { slot: 'in-article' }) %><% } %><% }) %>
+  </div>
+  <%- include('../partials/pagination') %>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,10 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="wrap">
+  <h1 class="ph"><%= cat.name %></h1>
+  <% if (cat.description) { %><p class="lede"><%= cat.description %></p><% } %>
+  <% if (!posts.length) { %><p class="empty">Nothing in this category yet.</p><% } %>
+  <div class="grid"><% posts.forEach(function(p){ %><%- include('_card', { p: p }) %><% }) %></div>
+  <%- include('../partials/pagination') %>
+</main>
+<%- include('../partials/footer') %>
